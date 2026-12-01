@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zellij Stays – Where to stay in Morocco</title>
+<meta name="description" content="Choose your Moroccan city and dates, get honest area guides, then book on Booking.com or Airbnb.">
+<meta name="theme-color" content="#17324d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#17324d;--indigo2:#0e2236;--terra:#b4472e;--saffron:#e9a23b;--cream:#faf3e8;
+  --ink:#2a2118;--mute:#75685a;--line:#eadfce;--card:#fff;--green:#2f6b4f
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+html[dir=rtl] body{font-family:Cairo,Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:Cairo,serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;max-width:820px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;letter-spacing:.3px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:3px;border-radius:999px}
+.langs button{border:0;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--saffron);color:var(--indigo2)}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(165deg,var(--indigo) 0%,var(--indigo2) 75%);color:#fff;padding:92px 0 110px;text-align:center;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.09;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='white' stroke-width='1.4'><rect x='14' y='14' width='36' height='36'/><rect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/><circle cx='32' cy='32' r='6'/></g></svg>");
+  background-size:64px 64px}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:var(--cream);
+  clip-path:polygon(0 100%,0 55%,6% 60%,12% 30%,18% 60%,24% 30%,30% 60%,36% 30%,42% 60%,48% 30%,54% 60%,60% 30%,66% 60%,72% 30%,78% 60%,84% 30%,90% 60%,94% 55%,100% 60%,100% 100%)}
+.eyebrow{display:inline-block;color:var(--saffron);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;position:relative}
+.hero h1{font-size:clamp(32px,8vw,52px);margin:10px auto 12px;max-width:640px;position:relative}
+.hero p{margin:0 auto;max-width:500px;color:#d3dde8;font-size:17px;position:relative}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:13px;color:#e9eef4;position:relative}
+.trust span:before{content:"✓ ";color:var(--saffron);font-weight:700}
+
+/* search */
+.search{background:var(--card);border-radius:20px;padding:18px;margin-top:-72px;position:relative;z-index:2;box-shadow:0 18px 40px rgba(23,50,77,.22);border:1px solid var(--line)}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.7px;margin:14px 0 7px}
+.lbl.first{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--terra)}
+.chip[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=date]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--indigo)}
+.stepper b{min-width:26px;text-align:center;font-size:19px}
+.summary{margin-top:16px;padding:11px 13px;background:#fdf1df;border-radius:12px;font-size:14px;color:#6b4a2b;font-weight:500}
+
+/* sections */
+section{padding:34px 0 4px}
+.head h2{font-size:clamp(24px,5.5vw,32px)}
+.head p{margin:6px 0 16px;color:var(--mute)}
+.cards{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(42,33,24,.05)}
+.pic{height:104px;display:flex;align-items:flex-end;padding:12px 16px;color:#fff;position:relative;overflow:hidden}
+.pic:before{content:"";position:absolute;inset:0;opacity:.14;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 64 64'><g fill='none' stroke='white' stroke-width='2'><rect x='14' y='14' width='36' height='36'/><rect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/></g></svg>");background-size:48px}
+.pic h3{font-size:21px;position:relative}
+.body{padding:14px 16px 16px}
+.body p{margin:0 0 10px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:12px;background:#f4ebdc;color:#6b4a2b;padding:3px 10px;border-radius:999px;font-weight:500}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{display:block;text-align:center;text-decoration:none;padding:12px 8px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.b1{background:#003b95;color:#fff}
+.b2{background:#ff385c;color:#fff}
+.tips{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 18px 6px 34px;margin:0}
+html[dir=rtl] .tips{padding:6px 34px 6px 18px}
+.tips li{margin:12px 0;font-size:15px}
+
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 62px;position:relative}
+html[dir=rtl] .step{padding:14px 62px 14px 16px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+html[dir=rtl] .step:before{left:auto;right:14px}
+.step b{display:block;margin-bottom:2px}
+.step span{color:var(--mute);font-size:14px}
+
+.why{display:grid;gap:12px}
+.why div{background:linear-gradient(135deg,var(--indigo),var(--indigo2));color:#fff;border-radius:16px;padding:16px}
+.why b{display:block;color:var(--saffron);margin-bottom:4px}
+.why span{font-size:14px;color:#d3dde8}
+
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 2px;color:var(--mute);font-size:15px}
+
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.more a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 10px;text-decoration:none;font-weight:600;text-align:center}
+.wa{display:none;margin-top:14px;background:#1faa59;color:#fff;text-decoration:none;text-align:center;padding:14px;border-radius:14px;font-weight:700}
+
+footer{margin-top:40px;background:var(--indigo2);color:#b9c7d6;padding:28px 0 90px;font-size:13px;text-align:center}
+footer p{margin:8px auto;max-width:560px}
+footer b{color:#fff}
+#sticky{position:fixed;left:12px;right:12px;bottom:12px;max-width:796px;margin:0 auto;z-index:20;background:var(--terra);color:#fff;text-align:center;padding:14px;font-weight:700;text-decoration:none;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="top">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e9a23b"/><g fill="#17324d"><rect x="11" y="11" width="18" height="18"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#faf3e8"/></svg>
+      Zellij Stays
+    </a>
+    <div class="langs" id="langs"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow" id="t_eyebrow"></span>
+    <h1 id="t_h1"></h1>
+    <p id="t_sub"></p>
+    <div class="trust" id="t_trust"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="search">
+    <div class="lbl first" id="t_city"></div>
+    <div class="chips" id="cities"></div>
+    <div class="row">
+      <div><label class="lbl" for="ci" id="t_ci"></label><input type="date" id="ci"></div>
+      <div><label class="lbl" for="co" id="t_co"></label><input type="date" id="co"></div>
+    </div>
+    <div class="lbl" id="t_long"></div>
+    <div class="chips" id="nights"></div>
+    <div class="lbl" id="t_guests"></div>
+    <div class="stepper"><button id="gm" aria-label="−">−</button><b id="gv">2</b><button id="gp" aria-label="+">+</button></div>
+    <div class="summary" id="sum"></div>
+  </div>
+
+  <section>
+    <div class="head"><h2 id="ctitle"></h2><p id="cintro"></p></div>
+    <div class="cards" id="areas"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2 id="t_tips"></h2></div>
+    <ul class="tips" id="tips"></ul>
+  </section>
+
+  <section>
+    <div class="head"><h2 id="t_how"></h2></div>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2 id="t_why"></h2></div>
+    <div class="why" id="why"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2 id="t_more"></h2><p id="t_moresub"></p></div>
+    <div class="more" id="more"></div>
+    <a class="wa" id="wa" target="_blank" rel="noopener"></a>
+  </section>
+
+  <section>
+    <div class="head"><h2 id="t_faq"></h2></div>
+    <div id="faq"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b id="f_disc"></b> <span id="f_disc2"></span></p>
+    <p id="f_pay"></p>
+    <p>© <span id="yr"></span> Zellij Stays</p>
+  </div>
+</footer>
+
+<a id="sticky" href="#" target="_blank" rel="sponsored noopener"></a>
+
+<script>
+/* ============ EDIT HERE: your own details ============ */
+const CONFIG = {
+  bookingAid: "YOUR_BOOKING_AFFILIATE_ID",  // Booking.com partner ID
+  airbnbRef:  "YOUR_AIRBNB_REF",            // Airbnb affiliate ref
+  toursUrl:   "https://www.getyourguide.com/morocco-l169/", // put your tours affiliate link
+  whatsapp:   "YOUR_WHATSAPP_NUMBER"        // e.g. 212600000000 (digits only). Leave as is to hide the button
+};
+/* ====================================================== */
+
+const L = (en,fr,ar)=>({en,fr,ar});
+
+const UI = {
+  eyebrow: L("Morocco · Stays guide","Maroc · Guide des séjours","المغرب · دليل الإقامة"),
+  h1: L("Find the right place to stay in Morocco","Trouvez où loger au Maroc","اعثر على المكان المناسب للإقامة في المغرب"),
+  sub: L("Pick your city and dates. Get honest area tips. Book on Booking.com or Airbnb in two taps.",
+         "Choisissez la ville et les dates. Conseils honnêtes par quartier. Réservez sur Booking.com ou Airbnb en deux clics.",
+         "اختر المدينة والتواريخ. نصائح صادقة حول الأحياء. احجز عبر Booking.com أو Airbnb بنقرتين."),
+  trust: L(["Free to use","Your dates carried over","You pay on trusted sites"],
+           ["Gratuit","Vos dates sont reprises","Paiement sur des sites de confiance"],
+           ["مجاني","تواريخك تُنقل تلقائيًا","الدفع على مواقع موثوقة"]),
+  city: L("City","Ville","المدينة"),
+  ci: L("Check-in","Arrivée","الوصول"),
+  co: L("Check-out","Départ","المغادرة"),
+  long: L("How long?","Combien de temps ?","كم المدة؟"),
+  guests: L("Guests","Voyageurs","الضيوف"),
+  night1: L("night","nuit","ليلة"), nightN: L("nights","nuits","ليالٍ"),
+  guest1: L("guest","voyageur","ضيف"), guestN: L("guests","voyageurs","ضيوف"),
+  badDates: L("Check-out must be after check-in.","Le départ doit être après l'arrivée.","يجب أن تكون المغادرة بعد الوصول."),
+  whereIn: L("Where to stay in ","Où loger à ","أين تقيم في "),
+  tips: L("Local tips","Conseils locaux","نصائح محلية"),
+  how: L("How it works","Comment ça marche","كيف يعمل"),
+  steps: L([["Choose","Pick your city, dates and number of guests."],["Compare areas","Read which area suits you best."],["Book","Tap Booking.com or Airbnb. Your dates are already filled in. You pay there."]],
+           [["Choisissez","Sélectionnez la ville, les dates et le nombre de voyageurs."],["Comparez","Lisez quel quartier vous convient le mieux."],["Réservez","Appuyez sur Booking.com ou Airbnb. Vos dates sont déjà remplies. Vous payez là-bas."]],
+           [["اختر","حدّد المدينة والتواريخ وعدد الضيوف."],["قارن الأحياء","اقرأ أي حي يناسبك أكثر."],["احجز","اضغط على Booking.com أو Airbnb. تواريخك مُدخلة مسبقًا. تدفع هناك."]]),
+  why: L("Why use this guide","Pourquoi ce guide","لماذا هذا الدليل"),
+  whyItems: L([["Area-first advice","Where you sleep matters as much as the hotel. We help you pick the area first."],["No middleman fees","We don't add anything to your price. The platforms pay us a small commission."],["Secure payments","Your payment and booking stay with Booking.com or Airbnb."]],
+              [["Conseils par quartier","Le quartier compte autant que l'hôtel. On vous aide à choisir d'abord la zone."],["Pas de frais en plus","Nous n'ajoutons rien à votre prix. Les plateformes nous versent une petite commission."],["Paiement sécurisé","Votre paiement et votre réservation restent chez Booking.com ou Airbnb."]],
+              [["نصائح حسب الحي","مكان الإقامة مهم مثل الفندق نفسه. نساعدك على اختيار المنطقة أولًا."],["بدون رسوم إضافية","لا نضيف شيئًا إلى السعر. المنصات تدفع لنا عمولة صغيرة."],["دفع آمن","الدفع والحجز يبقيان لدى Booking.com أو Airbnb."]]),
+  more: L("Also useful","Aussi utile","مفيد أيضًا"),
+  moresub: L("Tours and day trips are booked on partner sites.","Les excursions se réservent sur des sites partenaires.","تُحجز الجولات والرحلات على مواقع شريكة."),
+  tours: L("Tours & day trips","Visites et excursions","جولات ورحلات"),
+  allStays: L("All stays in ","Tous les logements à ","كل أماكن الإقامة في "),
+  wa: L("Questions? Message us on WhatsApp","Une question ? Écrivez-nous sur WhatsApp","لديك سؤال؟ راسلنا على واتساب"),
+  faq: L("Questions","Questions","أسئلة شائعة"),
+  faqItems: L([["Do I pay you?","No. You pay Booking.com, Airbnb or the property, depending on the offer you choose."],["Does it cost more through this site?","Usually not. The price is set by the platform. We may earn a small commission."],["Who handles my booking?","The platform you book on: confirmation, changes and cancellations."],["Can I cancel?","It depends on the property's policy. Check the cancellation terms before you book."]],
+              [["Dois-je vous payer ?","Non. Vous payez Booking.com, Airbnb ou l'hébergement, selon l'offre choisie."],["Est-ce plus cher via ce site ?","En général non. Le prix est fixé par la plateforme. Nous pouvons recevoir une petite commission."],["Qui gère ma réservation ?","La plateforme où vous réservez : confirmation, modifications et annulations."],["Puis-je annuler ?","Cela dépend de la politique de l'hébergement. Vérifiez les conditions avant de réserver."]],
+              [["هل أدفع لكم؟","لا. تدفع إلى Booking.com أو Airbnb أو مكان الإقامة حسب العرض الذي تختاره."],["هل التكلفة أعلى عبر هذا الموقع؟","غالبًا لا. السعر تحدده المنصة. قد نحصل على عمولة صغيرة."],["من يدير حجزي؟","المنصة التي تحجز عليها: التأكيد والتعديل والإلغاء."],["هل يمكنني الإلغاء؟","يعتمد على سياسة مكان الإقامة. راجع شروط الإلغاء قبل الحجز."]]),
+  disc: L("Disclosure:","Transparence :","إفصاح:"),
+  disc2: L("Some links are affiliate links. If you book through them we may earn a small commission, at no extra cost to you.",
+           "Certains liens sont des liens d'affiliation. Si vous réservez via ces liens, nous pouvons recevoir une petite commission, sans frais supplémentaires pour vous.",
+           "بعض الروابط روابط تابعة. إذا حجزت عبرها قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك."),
+  pay: L("We don't take bookings or payments. You book and pay on the partner site, where prices and availability are shown.",
+         "Nous ne prenons ni réservations ni paiements. Vous réservez et payez sur le site partenaire, où prix et disponibilités sont affichés.",
+         "لا نستقبل حجوزات أو مدفوعات. تحجز وتدفع على الموقع الشريك حيث تظهر الأسعار والتوفر."),
+  search: L("Search all stays in ","Voir tous les logements à ","ابحث في كل أماكن الإقامة في "),
+  nightOpts: L(["1 night","2 nights","3 nights","1 week","2 weeks"],["1 nuit","2 nuits","3 nuits","1 semaine","2 semaines"],["ليلة","ليلتان","3 ليالٍ","أسبوع","أسبوعان"])
+};
+const NIGHTS=[1,2,3,7,14];
+
+const CITIES = {
+ marrakech:{ name:L("Marrakech","Marrakech","مراكش"), q:"Marrakech, Morocco", ab:"Marrakech--Morocco",
+  intro:L("The busy red city: souks, riads and gardens. Choose your area by the mood you want.","La ville rouge animée : souks, riads et jardins. Choisissez le quartier selon l'ambiance voulue.","المدينة الحمراء النابضة: أسواق ورياضات وحدائق. اختر الحي حسب الأجواء التي تريدها."),
+  tips:L(["Many riads are in narrow lanes cars can't enter. Ask the host how to reach it, or if someone can meet you.","Summer is very hot. Spring and autumn are easier for walking."],
+         ["Beaucoup de riads sont dans des ruelles inaccessibles en voiture. Demandez à l'hôte comment y aller ou s'il peut vous accueillir.","L'été est très chaud. Le printemps et l'automne sont plus agréables pour marcher."],
+         ["كثير من الرياضات في أزقة ضيقة لا تدخلها السيارات. اسأل المضيف عن الطريق أو إن كان يمكن أن يستقبلك أحد.","الصيف حار جدًا. الربيع والخريف أنسب للتجول."]),
+  areas:[
+   {c:["#b4472e","#7d2a18"],n:L("Medina (old city)","Médina (vieille ville)","المدينة القديمة"),q:"Marrakech Medina",
+    d:L("Close to the main square and the souks. Traditional riads with courtyards. Lively and a bit noisy, best explored on foot.","Près de la grande place et des souks. Riads traditionnels avec patio. Animé et un peu bruyant, à explorer à pied.","قرب الساحة الكبرى والأسواق. رياضات تقليدية بصحن داخلي. حيوية وقد تكون صاخبة، والأفضل استكشافها مشيًا."),
+    t:L(["Riads","Atmosphere","Walkable"],["Riads","Ambiance","À pied"],["رياض","أجواء","مشيًا"])},
+   {c:["#17324d","#0e2236"],n:L("Gueliz (new town)","Guéliz (ville nouvelle)","جيليز (المدينة الجديدة)"),q:"Gueliz Marrakech",
+    d:L("Modern streets with cafes, restaurants and shops. Easier for taxis, with more regular hotels and apartments.","Rues modernes avec cafés, restaurants et boutiques. Taxis plus faciles, plus d'hôtels et d'appartements classiques.","شوارع حديثة بمقاهٍ ومطاعم ومتاجر. التنقل بسيارات الأجرة أسهل مع فنادق وشقق أكثر."),
+    t:L(["Hotels","Cafes","Calmer nights"],["Hôtels","Cafés","Soirées calmes"],["فنادق","مقاهٍ","ليالٍ هادئة"])},
+   {c:["#2f6b4f","#1c4533"],n:L("Hivernage","Hivernage","الحي الشتوي"),q:"Hivernage Marrakech",
+    d:L("Calm and green, with larger hotels and pools. Good for comfort, a short ride from the medina.","Calme et verdoyant, avec de grands hôtels et des piscines. Idéal pour le confort, à courte distance de la médina.","هادئ وأخضر وبه فنادق كبيرة ومسابح. مناسب للراحة وعلى مسافة قصيرة من المدينة القديمة."),
+    t:L(["Pools","Comfort","Families"],["Piscines","Confort","Familles"],["مسابح","راحة","عائلات"])}]},
+ fes:{ name:L("Fes","Fès","فاس"), q:"Fes, Morocco", ab:"Fes--Morocco",
+  intro:L("The old imperial city, with one of the world's largest car-free medinas.","L'ancienne cité impériale, avec l'une des plus grandes médinas sans voiture au monde.","المدينة الإمبراطورية العريقة، وفيها من أكبر المدن القديمة الخالية من السيارات في العالم."),
+  tips:L(["Medina lanes are confusing at first. Download an offline map and ask your host for directions.","Luggage can't go by car into most of the medina. Ask about porters or the nearest drop-off point."],
+         ["Les ruelles de la médina déroutent au début. Téléchargez une carte hors ligne et demandez l'itinéraire à votre hôte.","Les bagages ne peuvent pas entrer en voiture dans la plupart de la médina. Renseignez-vous sur les porteurs ou le point de dépose."],
+         ["أزقة المدينة القديمة محيّرة في البداية. حمّل خريطة دون اتصال واسأل مضيفك عن الطريق.","لا تدخل السيارات بالأمتعة إلى معظم المدينة القديمة. اسأل عن الحمّالين أو أقرب نقطة نزول."]),
+  areas:[
+   {c:["#8a5a2b","#5a3516"],n:L("Fes el-Bali (old medina)","Fès el-Bali (vieille médina)","فاس البالي"),q:"Fes el Bali",
+    d:L("Stay inside the old walls for the full experience. Maze-like lanes and traditional houses. Expect walking and stairs.","Logez dans les anciens remparts pour une expérience complète. Ruelles en labyrinthe et maisons traditionnelles. Prévoyez marche et escaliers.","أقم داخل الأسوار القديمة لتجربة كاملة. أزقة متشابكة وبيوت تقليدية. توقع الكثير من المشي والدرج."),
+    t:L(["Riads","Historic","Car-free"],["Riads","Historique","Sans voiture"],["رياض","تاريخي","بلا سيارات"])},
+   {c:["#17324d","#0e2236"],n:L("Ville Nouvelle","Ville Nouvelle","المدينة الجديدة"),q:"Ville Nouvelle Fes",
+    d:L("The modern part of the city. Wide streets, restaurants and easy parking. A short taxi ride to the medina.","La partie moderne de la ville. Larges avenues, restaurants et parking facile. Courte course en taxi jusqu'à la médina.","الجزء الحديث من المدينة. شوارع واسعة ومطاعم ومواقف سهلة. رحلة قصيرة بسيارة أجرة إلى المدينة القديمة."),
+    t:L(["Hotels","Easy access","Modern"],["Hôtels","Accès facile","Moderne"],["فنادق","سهولة الوصول","عصري"])},
+   {c:["#b4472e","#7d2a18"],n:L("Fes el-Jdid","Fès el-Jdid","فاس الجديد"),q:"Fes el Jdid",
+    d:L("The 'new' old town near the royal palace. A calmer base between the old medina and the modern city.","La « nouvelle » vieille ville près du palais royal. Une base plus calme entre la vieille médina et la ville moderne.","المدينة «الجديدة» القديمة قرب القصر الملكي. قاعدة أهدأ بين المدينة القديمة والمدينة الحديثة."),
+    t:L(["Quiet","Central","Culture"],["Calme","Central","Culture"],["هادئ","وسط","ثقافة"])}]},
+ chefchaouen:{ name:L("Chefchaouen","Chefchaouen","شفشاون"), q:"Chefchaouen, Morocco", ab:"Chefchaouen--Morocco",
+  intro:L("The blue mountain town. Small, relaxed and easy to explore on foot.","La ville bleue de montagne. Petite, détendue et facile à explorer à pied.","المدينة الزرقاء في الجبال. صغيرة وهادئة وسهلة الاستكشاف مشيًا."),
+  tips:L(["Bring a warm layer. It's in the mountains and evenings can be cool.","Streets are steep. Pack light and wear comfortable shoes."],
+         ["Prévoyez une couche chaude : on est en montagne et les soirées peuvent être fraîches.","Les rues sont en pente. Voyagez léger et portez des chaussures confortables."],
+         ["أحضر ملابس دافئة؛ فالمدينة جبلية وقد تكون الأمسيات باردة.","الشوارع منحدرة. احمل أمتعة خفيفة وارتدِ حذاءً مريحًا."]),
+  areas:[
+   {c:["#2a6fb0","#16436e"],n:L("Blue Medina","Médina bleue","المدينة الزرقاء"),q:"Chefchaouen Medina",
+    d:L("Stay in the center to walk to everything. Small guesthouses, often with terraces and views. Expect steps and slopes.","Logez au centre pour tout faire à pied. Petites maisons d'hôtes, souvent avec terrasse et vue. Prévoyez escaliers et pentes.","أقم في الوسط لتصل لكل شيء مشيًا. بيوت ضيافة صغيرة غالبًا بشرفات وإطلالات. توقع درجًا ومنحدرات."),
+    t:L(["Guesthouses","Photos","Walkable"],["Maisons d'hôtes","Photos","À pied"],["بيوت ضيافة","تصوير","مشيًا"])},
+   {c:["#2f6b4f","#1c4533"],n:L("Outside the old town","Hors de la vieille ville","خارج المدينة القديمة"),q:"Chefchaouen",
+    d:L("A bit further out: easier parking, more space and views over the town. Good if you arrive by car.","Un peu plus loin : parking plus facile, plus d'espace et vue sur la ville. Pratique si vous venez en voiture.","أبعد قليلًا: مواقف أسهل ومساحة أكبر وإطلالات على المدينة. مناسب إن وصلت بالسيارة."),
+    t:L(["Parking","Views","Quiet"],["Parking","Vue","Calme"],["مواقف","إطلالات","هدوء"])},
+   {c:["#6b4a2b","#3e2a17"],n:L("Akchour & the Rif mountains","Akchour et le Rif","أقشور وجبال الريف"),q:"Akchour Morocco",
+    d:L("For hiking and nature. Fewer options, so book early in busy seasons.","Pour la randonnée et la nature. Moins de choix, réservez tôt en haute saison.","للمشي في الطبيعة. خيارات أقل، لذا احجز مبكرًا في المواسم المزدحمة."),
+    t:L(["Nature","Hiking","Peaceful"],["Nature","Randonnée","Paisible"],["طبيعة","مشي جبلي","سكينة"])}]},
+ essaouira:{ name:L("Essaouira","Essaouira","الصويرة"), q:"Essaouira, Morocco", ab:"Essaouira--Morocco",
+  intro:L("A walled port town on the Atlantic: whitewashed lanes, fresh fish and sea wind.","Une ville portuaire fortifiée sur l'Atlantique : ruelles blanchies, poisson frais et vent marin.","مدينة ميناء مسوّرة على الأطلسي: أزقة بيضاء وسمك طازج ورياح البحر."),
+  tips:L(["It's often windy. Bring a light jacket, even in summer.","The medina is compact. Many places are a short walk from the port and beach."],
+         ["Il y a souvent du vent. Prenez une veste légère, même en été.","La médina est compacte. Beaucoup d'endroits sont à quelques pas du port et de la plage."],
+         ["تهبّ الرياح كثيرًا. احمل سترة خفيفة حتى في الصيف.","المدينة القديمة صغيرة. كثير من الأماكن قريبة مشيًا من الميناء والشاطئ."]),
+  areas:[
+   {c:["#2a6fb0","#16436e"],n:L("Medina","Médina","المدينة القديمة"),q:"Essaouira Medina",
+    d:L("Walk to the port, ramparts and restaurants. Small riads and guesthouses, and a relaxed feel.","Port, remparts et restaurants à pied. Petits riads et maisons d'hôtes, ambiance détendue.","الميناء والأسوار والمطاعم على بعد خطوات. رياضات وبيوت ضيافة صغيرة وأجواء مريحة."),
+    t:L(["Riads","Walkable","Relaxed"],["Riads","À pied","Détente"],["رياض","مشيًا","استرخاء"])},
+   {c:["#e9a23b","#b97a1c"],n:L("Beachfront","Front de mer","واجهة الشاطئ"),q:"Essaouira beach",
+    d:L("Hotels along the long beach, with sea views. A walk or short ride to the old town.","Hôtels le long de la grande plage, avec vue sur la mer. À pied ou en courte course de la vieille ville.","فنادق على امتداد الشاطئ بإطلالات بحرية. مشيًا أو برحلة قصيرة إلى المدينة القديمة."),
+    t:L(["Sea views","Hotels","Beach"],["Vue mer","Hôtels","Plage"],["إطلالة بحرية","فنادق","شاطئ"])},
+   {c:["#2f6b4f","#1c4533"],n:L("Diabat & the south coast","Diabat et la côte sud","دياباط والساحل الجنوبي"),q:"Diabat Essaouira",
+    d:L("Quieter, more rural, popular with surfers. You'll want a car or taxis to get around.","Plus calme et plus rural, prisé des surfeurs. Une voiture ou des taxis sont utiles.","أهدأ وأكثر ريفية ويحبه راكبو الأمواج. ستحتاج سيارة أو سيارات أجرة للتنقل."),
+    t:L(["Surf","Quiet","Nature"],["Surf","Calme","Nature"],["ركوب الأمواج","هدوء","طبيعة"])}]},
+ sahara:{ name:L("Sahara (Merzouga)","Sahara (Merzouga)","الصحراء (مرزوكة)"), q:"Merzouga, Morocco", ab:"Merzouga--Morocco",
+  intro:L("Sand dunes, desert camps and starry skies. It's far from the big cities, so plan the journey.","Dunes, camps dans le désert et ciel étoilé. C'est loin des grandes villes, prévoyez le trajet.","كثبان رملية ومخيمات صحراوية وسماء مليئة بالنجوم. المكان بعيد عن المدن الكبرى، فخطّط للرحلة."),
+  tips:L(["Winter nights in the desert are cold, and summer days are very hot. Spring and autumn are popular.","Ask what's included at a camp: transport to it, dinner, breakfast and the camel ride."],
+         ["Les nuits d'hiver sont froides dans le désert et les journées d'été très chaudes. Le printemps et l'automne sont très prisés.","Demandez ce qui est inclus dans un camp : transport, dîner, petit-déjeuner et balade à dos de dromadaire."],
+         ["ليالي الشتاء في الصحراء باردة ونهارات الصيف شديدة الحرارة. الربيع والخريف موسمان مفضلان.","اسأل عمّا يشمله المخيم: النقل إليه والعشاء والفطور وركوب الجمال."]),
+  areas:[
+   {c:["#c9822b","#8a561a"],n:L("Erg Chebbi desert camps","Camps de l'Erg Chebbi","مخيمات عرق الشبي"),q:"Erg Chebbi Morocco",
+    d:L("Sleep among the dunes. Camps range from simple to luxury. Check what's included before booking.","Dormez au cœur des dunes. Des camps simples ou de luxe. Vérifiez ce qui est inclus avant de réserver.","نم بين الكثبان. مخيمات من البسيطة إلى الفاخرة. تحقق مما هو مشمول قبل الحجز."),
+    t:L(["Dunes","Camps","Stargazing"],["Dunes","Camps","Étoiles"],["كثبان","مخيمات","نجوم"])},
+   {c:["#b4472e","#7d2a18"],n:L("Merzouga village","Village de Merzouga","قرية مرزوكة"),q:"Merzouga village",
+    d:L("Guesthouses and hotels at the edge of the dunes. Easier access than a camp, with more facilities.","Maisons d'hôtes et hôtels en bordure des dunes. Accès plus facile qu'un camp, avec plus de commodités.","بيوت ضيافة وفنادق عند حافة الكثبان. وصول أسهل من المخيم ومرافق أكثر."),
+    t:L(["Guesthouses","Easy access","Dune views"],["Maisons d'hôtes","Accès facile","Vue dunes"],["بيوت ضيافة","وصول سهل","إطلالة على الكثبان"])},
+   {c:["#17324d","#0e2236"],n:L("Rissani","Rissani","الريصاني"),q:"Rissani Morocco",
+    d:L("A traditional market town nearby. More local and cheaper, but farther from the dunes.","Une ville de marché traditionnelle à proximité. Plus locale et moins chère, mais plus loin des dunes.","بلدة سوق تقليدية قريبة. أكثر أصالة وأرخص، لكنها أبعد عن الكثبان."),
+    t:L(["Local","Budget","Market"],["Local","Petit budget","Marché"],["محلي","اقتصادي","سوق"])}]}
+};
+
+const $=id=>document.getElementById(id);
+const st={city:"marrakech",nights:3,guests:2,lang:"en"};
+const T=o=>o[st.lang];
+
+function iso(d){const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)}
+function addDays(s,n){const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)}
+function diff(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5)}
+function fmt(s){try{return new Date(s+"T12:00:00").toLocaleDateString(st.lang==="ar"?"ar":st.lang,{weekday:"short",day:"numeric",month:"short"})}catch(e){return s}}
+const real=v=>v&&!v.startsWith("YOUR_");
+
+function bookingUrl(q){
+  const p=new URLSearchParams({ss:q,checkin:$("ci").value,checkout:$("co").value,group_adults:st.guests,no_rooms:1,lang:st.lang});
+  if(real(CONFIG.bookingAid))p.set("aid",CONFIG.bookingAid);
+  return "https://www.booking.com/searchresults.html?"+p;
+}
+function airbnbUrl(slug){
+  const p=new URLSearchParams({checkin:$("ci").value,checkout:$("co").value,adults:st.guests});
+  if(real(CONFIG.airbnbRef))p.set("af",CONFIG.airbnbRef);
+  return "https://www.airbnb.com/s/"+slug+"/homes?"+p;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function chips(box,items,on,click){
+  box.innerHTML="";
+  items.forEach(it=>{const b=document.createElement("button");b.className="chip";b.textContent=it.l;
+    b.setAttribute("aria-pressed",on(it));b.onclick=()=>click(it);box.appendChild(b)});
+}
+
+function render(){
+  const c=CITIES[st.city], lang=st.lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+  $("langs").innerHTML="";
+  [["en","EN"],["fr","FR"],["ar","عربي"]].forEach(([k,l])=>{
+    const b=document.createElement("button");b.textContent=l;b.setAttribute("aria-pressed",k===lang);
+    b.onclick=()=>{st.lang=k;try{localStorage.setItem("zlang",k)}catch(e){}render()};$("langs").appendChild(b)});
+
+  $("t_eyebrow").textContent=T(UI.eyebrow);$("t_h1").textContent=T(UI.h1);$("t_sub").textContent=T(UI.sub);
+  $("t_trust").innerHTML=T(UI.trust).map(x=>`<span>${esc(x)}</span>`).join("");
+  $("t_city").textContent=T(UI.city);$("t_ci").textContent=T(UI.ci);$("t_co").textContent=T(UI.co);
+  $("t_long").textContent=T(UI.long);$("t_guests").textContent=T(UI.guests);
+
+  chips($("cities"),Object.entries(CITIES).map(([k,v])=>({l:T(v.name),k})),i=>i.k===st.city,i=>{st.city=i.k;render()});
+  const n=diff($("ci").value,$("co").value);
+  chips($("nights"),NIGHTS.map((v,i)=>({l:T(UI.nightOpts)[i],n:v})),i=>i.n===n,i=>{st.nights=i.n;$("co").value=addDays($("ci").value,i.n);render()});
+  $("gv").textContent=st.guests;
+
+  $("sum").textContent=n>0
+    ? T(c.name)+" · "+fmt($("ci").value)+" → "+fmt($("co").value)+" · "+n+" "+(n===1?T(UI.night1):T(UI.nightN))+" · "+st.guests+" "+(st.guests===1?T(UI.guest1):T(UI.guestN))
+    : T(UI.badDates);
+
+  $("ctitle").textContent=T(UI.whereIn)+T(c.name);$("cintro").textContent=T(c.intro);
+  $("areas").innerHTML=c.areas.map(a=>`
+    <article class="card">
+      <div class="pic" style="background:linear-gradient(135deg,${a.c[0]},${a.c[1]})"><h3>${esc(T(a.n))}</h3></div>
+      <div class="body">
+        <p>${esc(T(a.d))}</p>
+        <div class="tags">${T(a.t).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+        <div class="btns">
+          <a class="btn b1" target="_blank" rel="sponsored noopener" href="${esc(bookingUrl(a.q+", Morocco"))}">Booking.com</a>
+          <a class="btn b2" target="_blank" rel="sponsored noopener" href="${esc(airbnbUrl(c.ab))}">Airbnb</a>
+        </div>
+      </div>
+    </article>`).join("");
+
+  $("t_tips").textContent=T(UI.tips);
+  $("tips").innerHTML=T(c.tips).map(t=>`<li>${esc(t)}</li>`).join("");
+
+  $("t_how").textContent=T(UI.how);
+  $("steps").innerHTML=T(UI.steps).map(s=>`<div class="step"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+  $("t_why").textContent=T(UI.why);
+  $("why").innerHTML=T(UI.whyItems).map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+
+  $("t_more").textContent=T(UI.more);$("t_moresub").textContent=T(UI.moresub);
+  $("more").innerHTML=
+    `<a target="_blank" rel="sponsored noopener" href="${esc(CONFIG.toursUrl)}">${esc(T(UI.tours))}</a>`+
+    `<a target="_blank" rel="sponsored noopener" href="${esc(bookingUrl(c.q))}">${esc(T(UI.allStays)+T(c.name))}</a>`;
+  const wa=$("wa");
+  if(CONFIG.whatsapp&&/^\d{8,15}$/.test(CONFIG.whatsapp)){wa.style.display="block";wa.href="https://wa.me/"+CONFIG.whatsapp;wa.textContent=T(UI.wa)}
+  else wa.style.display="none";
+
+  $("t_faq").textContent=T(UI.faq);
+  $("faq").innerHTML=T(UI.faqItems).map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+
+  $("f_disc").textContent=T(UI.disc);$("f_disc2").textContent=T(UI.disc2);$("f_pay").textContent=T(UI.pay);
+  const s=$("sticky");s.href=bookingUrl(c.q);s.textContent=T(UI.search)+T(c.name);
+}
+
+function init(){
+  try{const l=localStorage.getItem("zlang");if(l&&["en","fr","ar"].includes(l))st.lang=l;
+      else if((navigator.language||"").startsWith("fr"))st.lang="fr";
+      else if((navigator.language||"").startsWith("ar"))st.lang="ar"}catch(e){}
+  const t=new Date();t.setDate(t.getDate()+14);
+  const today=iso(new Date());
+  $("ci").min=today;$("co").min=today;
+  $("ci").value=iso(t);$("co").value=addDays(iso(t),st.nights);
+  $("ci").onchange=()=>{if(diff($("ci").value,$("co").value)<1)$("co").value=addDays($("ci").value,st.nights);render()};
+  $("co").onchange=render;
+  $("gm").onclick=()=>{if(st.guests>1){st.guests--;render()}};
+  $("gp").onclick=()=>{if(st.guests<12){st.guests++;render()}};
+  $("yr").textContent=new Date().getFullYear();
+  render();
+  try{if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+init();
+</script>
+</body>
+</html>
